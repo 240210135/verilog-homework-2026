@@ -16,17 +16,9 @@ module top_tb;
     reg  [7:0] zq2;
     wire       clk2;
 
-    clk_gen_o u_clk1 (
-        .zkb(zkb1),
-        .zq (zq1),
-        .clk(clk1)
-    );
+    clk_gen_o u_clk1 (zkb1, zq1, clk1);
 
-    clk_gen_o u_clk2 (
-        .zkb(zkb2),
-        .zq (zq2),
-        .clk(clk2)
-    );
+    clk_gen_o u_clk2 (zkb2, zq2, clk2);
 
     initial begin
         // 0 时刻给出两组配置
