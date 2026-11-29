@@ -6,7 +6,6 @@
 // Port        : zkb - 占空比 (%)，0~100
 //               zq  - 方波周期 (ns)
 //               clk - 输出方波
-// Note        : 行为级仿真模型，使用 # 延时建模，不可综合
 //==============================================================================
 module clk_gen_o(zkb, zq, clk);
     input  [7:0] zkb;    // 占空比，单位 %
@@ -23,7 +22,7 @@ module clk_gen_o(zkb, zq, clk);
         begin
             high = zq * zkb / 100;   // 高电平时间 = 周期 × 占空比
             low  = zq - high;        // 低电平时间 = 周期 - 高电平时间
-            if (high < 1) high = 1;  // 防止延时为 0
+            if (high < 1) high = 1;  // 防止延时为0，仿真报错
             if (low  < 1) low  = 1;
             #(low)  clk = 1;         // 先维持低电平 low ns，再拉高
             #(high) clk = 0;         // 维持高电平 high ns，再拉低
