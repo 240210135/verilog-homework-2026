@@ -30,6 +30,7 @@
 
 ## [第五次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW05)
 
+> [HW05成绩](https://github.com/rosickey/verilog-homework-2026/tree/main/grades/HW05-grades.md)
 
 ## [第六次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW06)
 
